@@ -1,0 +1,6 @@
+*.cs text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.meta text eol=lf
+*.bytes binary

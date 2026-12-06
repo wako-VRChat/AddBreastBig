@@ -1,0 +1,6 @@
+Generated/
+Generated.meta
+*.zip
+*.unitypackage
+.DS_Store
+Thumbs.db
