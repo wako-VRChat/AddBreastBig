@@ -21,7 +21,6 @@ namespace Wakorie.AddBreastBig
         static UnityWebRequest request;
         static Action<UnityWebRequest> completed;
         static Release latest;
-        static bool checkedOnce;
         internal static string Status { get; private set; }="";
         internal static bool Busy=>request!=null;
         internal static string CurrentVersion
@@ -37,7 +36,6 @@ namespace Wakorie.AddBreastBig
             return result;
         }
         static BreastUpdater(){AssemblyReloadEvents.beforeAssemblyReload+=Cancel;EditorApplication.quitting+=Cancel;}
-        internal static void CheckOnce(){if(!checkedOnce){checkedOnce=true;Check();}}
         internal static void Check()
         {
             if(Busy)return;

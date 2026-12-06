@@ -17,7 +17,7 @@ namespace Wakorie.AddBreastBig
         readonly List<string> log=new List<string>();
         [MenuItem("わこーのあとりえ/Add_BreastBig")]
         static void Open(){GetWindow<AddBreastBigWindow>("Add_BreastBig").minSize=new Vector2(440,420);}
-        void OnEnable(){if(!clothing&&Selection.activeGameObject)SetClothing(Selection.activeGameObject);BreastUpdater.CheckOnce();}
+        void OnEnable(){if(!clothing&&Selection.activeGameObject)SetClothing(Selection.activeGameObject);BreastUpdater.Check();}
         void SetClothing(GameObject go)
         {
             clothing=go;if(!go)return;var animator=go.GetComponentInParent<Animator>();avatar=animator?animator.transform:go.transform.root;FindBody();
@@ -62,7 +62,6 @@ namespace Wakorie.AddBreastBig
                 using(new EditorGUILayout.HorizontalScope())
                 {
                     if(GUILayout.Button("更新",GUILayout.Height(28)))BreastUpdater.Update();
-                    if(GUILayout.Button("最新情報を確認",GUILayout.Height(28)))BreastUpdater.Check();
                 }
                 if(!string.IsNullOrEmpty(BreastUpdater.Status))EditorGUILayout.LabelField(BreastUpdater.Status,EditorStyles.wordWrappedMiniLabel);
             }
