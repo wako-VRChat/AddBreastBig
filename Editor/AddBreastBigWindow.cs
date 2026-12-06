@@ -20,9 +20,16 @@ namespace Wakorie.AddBreastBig
         void OnEnable(){if(!clothing&&Selection.activeGameObject)SetClothing(Selection.activeGameObject);BreastUpdater.Check();}
         void SetClothing(GameObject go)
         {
-            clothing=go;if(!go)return;var animator=go.GetComponentInParent<Animator>();avatar=animator?animator.transform:go.transform.root;FindBody();
+            clothing=go;avatar=null;body=null;if(!go)return;
+            var parents=go.GetComponentsInParent<Transform>(true);
+            // Clothing may have its own Animator. Prefer the actual avatar descriptor.
+            avatar=parents.FirstOrDefault(p=>p.GetComponents<Component>().Any(c=>c&&c.GetType().Name=="VRCAvatarDescriptor"));
+            if(!avatar)
+                avatar=parents.FirstOrDefault(p=>p!=go.transform&&p.GetComponentsInChildren<SkinnedMeshRenderer>(true).Any(r=>r.name=="Body_Base"&&!r.CompareTag("EditorOnly")&&!r.transform.IsChildOf(go.transform)));
+            if(!avatar)avatar=parents.LastOrDefault(p=>p.GetComponent<Animator>())??go.transform.root;
+            FindBody();
         }
-        void FindBody(){if(avatar)body=avatar.GetComponentsInChildren<SkinnedMeshRenderer>(true).FirstOrDefault(r=>r.name=="Body_Base"&&!r.CompareTag("EditorOnly"));}
+        void FindBody(){body=avatar?avatar.GetComponentsInChildren<SkinnedMeshRenderer>(true).FirstOrDefault(r=>r.name=="Body_Base"&&!r.CompareTag("EditorOnly")):null;}
         void Write(string s){log.Add(DateTime.Now.ToString("HH:mm:ss")+"  "+s);Repaint();}
         void Run(Action a){try{a();}catch(OperationCanceledException){Write("キャンセルしました。今回の変更は戻しました。");}catch(Exception e){Write("失敗: "+e.Message);Debug.LogException(e);}finally{EditorUtility.ClearProgressBar();}}
         void OnGUI()
@@ -38,6 +45,8 @@ namespace Wakorie.AddBreastBig
             EditorGUILayout.Space(6);
             using(new EditorGUI.DisabledScope(!clothing||!avatar||!body||EditorApplication.isPlayingOrWillChangePlaymode))
                 if(GUILayout.Button("衣装・アバターにbreast_bigを追加・更新",GUILayout.Height(30)))Run(()=>body=Operations.AddShapes(clothing,avatar,body,strength,Write));
+            EditorGUILayout.Space(12);
+            if(GUILayout.Button("チュートリアル動画を確認",GUILayout.Height(28)))BreastTutorialWindow.Open();
             EditorGUILayout.Space(12);
             showAdvanced=EditorGUILayout.Foldout(showAdvanced,"詳細設定",true);
             if(showAdvanced)
@@ -65,10 +74,15 @@ namespace Wakorie.AddBreastBig
                 }
                 if(!string.IsNullOrEmpty(BreastUpdater.Status))EditorGUILayout.LabelField(BreastUpdater.Status,EditorStyles.wordWrappedMiniLabel);
             }
+            EditorGUILayout.Space(12);
+            EditorGUILayout.LabelField("生成後シェイプキー手動調整機能",EditorStyles.boldLabel);
+            using(new EditorGUI.DisabledScope(EditorApplication.isPlayingOrWillChangePlaymode))
+                if(GUILayout.Button("選択しているオブジェクトを調整（複数可）",GUILayout.Height(32)))BreastBrushWindow.OpenSelection();
             EditorGUILayout.Space(8);
             EditorGUILayout.LabelField("ログ",EditorStyles.boldLabel);
             scroll=EditorGUILayout.BeginScrollView(scroll);foreach(string s in log)EditorGUILayout.SelectableLabel(s,EditorStyles.wordWrappedLabel,GUILayout.MinHeight(32));EditorGUILayout.EndScrollView();
             EditorGUILayout.LabelField("変更はUndo可能。生成メッシュはアドオン内のGeneratedへ保存。",EditorStyles.miniLabel);
+
         }
     }
 }
