@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AddBreastBig チュートリアル | わこーのあとりえ</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#17171d;color:#f4f0f5}body{margin:0;padding:32px 18px}main{max-width:1100px;margin:auto}header{margin-bottom:22px}p{color:#c9c3ce;line-height:1.7}h1{font-size:clamp(22px,4vw,32px);margin:8px 0}video{width:100%;max-height:75vh;display:block;background:#000;border-radius:12px;aspect-ratio:16/9}a{color:#e6b3da}#error{padding:16px;background:#3d2531;border-radius:8px}footer{margin-top:22px;font-size:14px}
+</style>
+</head>
+<body><main>
+<header><p>わこーのあとりえ</p><h1>AddBreastBig チュートリアル</h1><p>再生ボタンを押してご覧ください。シーク・音量・全画面表示は動画の操作バーから変更できます。</p></header>
+<video id="tutorial" controls playsinline preload="metadata" aria-label="AddBreastBigの使い方">
+<source src="https://github.com/wako-VRChat/AddBreastBig/releases/download/tutorial-v1/AddBreastBig-tutorial.mp4" type="video/mp4">
+お使いのブラウザは動画再生に対応していません。
+</video>
+<p id="error" hidden>動画を読み込めませんでした。通信状態を確認してページを再読み込みしてください。</p>
+<footer><a href="https://github.com/wako-VRChat/AddBreastBig">AddBreastBigの配布ページ</a></footer>
+</main><script>document.getElementById('tutorial').addEventListener('error',()=>document.getElementById('error').hidden=false);document.querySelector('source').addEventListener('error',()=>document.getElementById('error').hidden=false);</script></body>
+</html>
