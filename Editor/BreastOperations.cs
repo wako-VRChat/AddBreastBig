@@ -209,6 +209,7 @@ namespace Wakorie.AddBreastBig
                     }
                     mesh.RecalculateBounds();mesh.RecalculateTangents();
                 }
+                BreastHeadWeights.Restore(mesh,target,target);
                 return mesh;
             }
             catch{Object.DestroyImmediate(mesh);throw;}
